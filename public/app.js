@@ -197,118 +197,6 @@
     c.fillRect(0, H * 0.87, W, H * 0.13);
   }
 
-  function ritaScen(item) {
-    var W = duk.width, H = duk.height;
-    var sc = item.scen;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    var mörk = sc === 'morker';
-    bas(ctx, W, H, { mörk: mörk });
-    var hy = H * 0.70;   // vägens mittlinje
-
-    if (sc === 'overgang') {
-      zebra(ctx, W * 0.30, W * 0.62, H * 0.67, H * 0.87);
-      bil(ctx, W * 0.80, hy + H * 0.02, W / 900 * 0.95, '#D9534F', true);
-      kotte(ctx, W * 0.14, H * 0.95, W / 900 * 0.72, 'tanker');
-    } else if (sc === 'ljus') {
-      zebra(ctx, W * 0.24, W * 0.56, H * 0.67, H * 0.87);
-      ljusstolpe(ctx, W * 0.66, H * 0.69, false);
-      kotte(ctx, W * 0.16, H * 0.95, W / 900 * 0.72, 'tanker');
-    } else if (sc === 'grus') {
-      ctx.fillStyle = '#C9BFA8';
-      ctx.fillRect(0, H * 0.55, W * 0.16, H * 0.12);
-      bil(ctx, W * 0.68, hy - H * 0.10, W / 900 * 0.9, '#4A7FA8', true);
-      bil(ctx, W * 0.84, hy + H * 0.05, W / 900 * 0.85, '#D9A441', false);
-      kotte(ctx, W * 0.10, H * 0.95, W / 900 * 0.68, 'tanker');
-      ctx.strokeStyle = '#2E2A26'; ctx.lineWidth = 4; ctx.setLineDash([10, 8]);
-      ctx.beginPath(); ctx.moveTo(W * 0.16, H * 0.94); ctx.lineTo(W * 0.30, H * 0.94); ctx.stroke();
-      ctx.setLineDash([]);
-    } else if (sc === 'cykel') {
-      cykel(ctx, W * 0.68, H * 0.82, W / 900 * 1.5);
-      kotte(ctx, W * 0.26, H * 0.95, W / 900 * 0.78, 'tanker');
-      ctx.save();
-      var tx = W * 0.50, ty = H * 0.34, tr = H * 0.11;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath(); ctx.arc(tx, ty, tr, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(tx - tr * 1.05, ty + tr * 1.05, tr * 0.22, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(tx - tr * 1.5, ty + tr * 1.6, tr * 0.13, 0, 7); ctx.fill();
-      ctx.fillStyle = '#1F6FB2';
-      ctx.beginPath(); ctx.arc(tx, ty + tr * 0.25, tr * 0.62, Math.PI, 0); ctx.fill();
-      ctx.fillRect(tx - tr * 0.72, ty + tr * 0.2, tr * 1.44, tr * 0.16);
-      ctx.strokeStyle = '#DCEEF7'; ctx.lineWidth = Math.max(2, tr * 0.1);
-      ctx.beginPath(); ctx.arc(tx, ty + tr * 0.25, tr * 0.4, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
-      ctx.strokeStyle = '#2E2A26'; ctx.lineWidth = Math.max(2, tr * 0.06);
-      ctx.beginPath(); ctx.moveTo(tx - tr * 0.5, ty + tr * 0.36); ctx.quadraticCurveTo(tx - tr * 0.45, ty + tr * 0.75, tx, ty + tr * 0.78);
-      ctx.quadraticCurveTo(tx + tr * 0.45, ty + tr * 0.75, tx + tr * 0.5, ty + tr * 0.36); ctx.stroke();
-      ctx.fillStyle = '#2E2A26'; ctx.fillRect(tx - tr * 0.08, ty + tr * 0.72, tr * 0.16, tr * 0.12);
-      ctx.restore();
-    } else if (sc === 'parkerad') {
-      bil(ctx, W * 0.55, H * 0.635, W / 900 * 0.72, '#7C8B96', false);
-      bil(ctx, W * 0.75, H * 0.635, W / 900 * 0.72, '#5C6B76', false);
-      bil(ctx, W * 0.95, H * 0.635, W / 900 * 0.72, '#8A9AA5', false);
-      zebra(ctx, W * 0.10, W * 0.32, H * 0.67, H * 0.87);
-      kotte(ctx, W * 0.70, H * 0.95, W / 900 * 0.66, 'tanker');
-    } else if (sc === 'morker') {
-      ctx.fillStyle = 'rgba(12,20,34,.55)'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = 'rgba(247,224,138,.22)';
-      ctx.beginPath(); ctx.moveTo(W * 0.78, H * 0.30); ctx.lineTo(W * 0.56, H * 0.95); ctx.lineTo(W * 1.0, H * 0.95); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#6E6E6A'; ctx.fillRect(W * 0.78, H * 0.28, 7, H * 0.52);
-      ctx.fillStyle = '#F7E08A'; ctx.beginPath(); ctx.arc(W * 0.785, H * 0.28, 9, 0, 7); ctx.fill();
-      bil(ctx, W * 0.40, hy, W / 900 * 0.85, '#3E4A56', true);
-      kotte(ctx, W * 0.16, H * 0.95, W / 900 * 0.7, 'tanker');
-    } else if (sc === 'mobil') {
-      bil(ctx, W * 0.78, hy, W / 900 * 0.95, '#D9534F', true);
-      kotte(ctx, W * 0.30, H * 0.95, W / 900 * 0.78, 'tanker');
-      ctx.fillStyle = '#2E2A26'; rr(ctx, W * 0.415, H * 0.70, W * 0.045, H * 0.11, 4); ctx.fill();
-      ctx.fillStyle = '#9FD8F5'; rr(ctx, W * 0.419, H * 0.715, W * 0.037, H * 0.095, 3); ctx.fill();
-      ctx.fillStyle = 'rgba(159,216,245,.35)';
-      ctx.beginPath(); ctx.arc(W * 0.437, H * 0.76, H * 0.09, 0, 7); ctx.fill();
-    } else if (sc === 'bil') {
-      ctx.fillStyle = '#C9D4DA';
-      rr(ctx, W * 0.18, H * 0.18, W * 0.64, H * 0.74, 24); ctx.fill();
-      ctx.fillStyle = '#7C8B96';
-      rr(ctx, W * 0.18, H * 0.18, W * 0.64, H * 0.14, 24); ctx.fill();
-      ctx.fillStyle = '#E4EEF4';
-      rr(ctx, W * 0.21, H * 0.36, W * 0.13, H * 0.22, 12); ctx.fill();
-      rr(ctx, W * 0.66, H * 0.36, W * 0.13, H * 0.22, 12); ctx.fill();
-      ctx.fillStyle = '#8A9AA5';
-      rr(ctx, W * 0.37, H * 0.36, W * 0.26, H * 0.56, 20); ctx.fill();
-      ctx.fillStyle = '#6E7E89';
-      rr(ctx, W * 0.33, H * 0.80, W * 0.34, H * 0.12, 12); ctx.fill();
-      kotte(ctx, W * 0.50, H * 0.78, W / 900 * 1.0, 'tanker');
-      ctx.strokeStyle = '#2E2A26'; ctx.lineWidth = 8; ctx.setLineDash([14, 9]);
-      ctx.beginPath(); ctx.moveTo(W * 0.30, H * 0.36); ctx.lineTo(W * 0.62, H * 0.86); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = '#C4453C'; rr(ctx, W * 0.60, H * 0.83, W * 0.04, H * 0.06, 4); ctx.fill();
-    } else if (sc === 'buss') {
-      buss(ctx, W * 0.62, hy + H * 0.02, W / 900 * 0.95);
-      kotte(ctx, W * 0.16, H * 0.95, W / 900 * 0.72, 'tanker');
-      ctx.fillStyle = '#F2EEE4'; rr(ctx, W * 0.06, H * 0.56, W * 0.10, H * 0.04, 3); ctx.fill();
-    } else if (sc === 'overgang-cykel') {
-      zebra(ctx, W * 0.30, W * 0.66, H * 0.67, H * 0.87);
-      cykel(ctx, W * 0.48, H * 0.80, W / 900 * 1.6);
-      kotte(ctx, W * 0.16, H * 0.95, W / 900 * 0.66, 'tanker');
-    } else if (sc === 'boll') {
-      ctx.fillStyle = '#D9534F';
-      ctx.beginPath(); ctx.arc(W * 0.62, H * 0.72, H * 0.055, 0, 7); ctx.fill();
-      ctx.strokeStyle = '#FBF7EF'; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(W * 0.62, H * 0.72, H * 0.03, 0, 7); ctx.stroke();
-      ctx.strokeStyle = 'rgba(217,83,79,.5)'; ctx.lineWidth = 4; ctx.setLineDash([8, 10]);
-      ctx.beginPath(); ctx.moveTo(W * 0.46, H * 0.92); ctx.quadraticCurveTo(W * 0.54, H * 0.78, W * 0.60, H * 0.73); ctx.stroke();
-      ctx.setLineDash([]);
-      kotte(ctx, W * 0.20, H * 0.95, W / 900 * 0.74, 'orolig');
-    } else if (sc === 'musik') {
-      bil(ctx, W * 0.80, hy - H * 0.10, W / 900 * 0.9, '#4A7FA8', true);
-      kotte(ctx, W * 0.28, H * 0.95, W / 900 * 0.8, 'tanker');
-      ctx.strokeStyle = '#2E2A26'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-      var hx = W * 0.28, hyy = H * 0.95 - (W / 900) * 0.8 * 48;
-      ctx.beginPath(); ctx.arc(hx, hyy, 26, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
-      ctx.fillStyle = '#2E2A26';
-      ctx.beginPath(); ctx.arc(hx - 26, hyy, 7, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(hx + 26, hyy, 7, 0, 7); ctx.fill();
-    }
-  }
-
   /* ---------------- ikoner på brickorna ---------------- */
   function ritaIkon(c, typ, w, h) {
     c.setTransform(1, 0, 0, 1, 0, 0);
@@ -572,7 +460,7 @@
       svarText.textContent = item.forklaring;
       tala(item.forklaring);
       spår('hint');
-      setTimeout(nästa, 2200);
+      nästaNärTyst(S.niva, S.idx);
     } else {
       S.fel++;
       knapp.classList.add('fel', 'skaka');
@@ -588,6 +476,21 @@
         });
       }
     }
+  }
+
+  /* The explanation is read to the end before the next place comes (it ran on for
+     seconds over the next picture); at least 2.2 s, at most 12 s. */
+  function nästaNärTyst(niva, idx) {
+    var start = Date.now();
+    (function vänta() {
+      if (S.lage !== 'svar' || S.niva !== niva || S.idx !== idx) return;
+      var gått = Date.now() - start, talar = false;
+      try { talar = S.ljud && window.__rostTalar && window.__rostTalar(); } catch (e) {}
+      if (gått < 2200 || (talar && gått < 12000)) { setTimeout(vänta, 250); return; }
+      setTimeout(function () {
+        if (S.lage === 'svar' && S.niva === niva && S.idx === idx) nästa();
+      }, talar ? 0 : 400);
+    })();
   }
 
   function nästa() {

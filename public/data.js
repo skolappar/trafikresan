@@ -100,7 +100,7 @@ window.UPPGIFTER = [
     tal: 'Bussen har stannat vid hållplatsen. Var går du över vägen?',
     val: [
       { ikon: 'bussfram', ord: 'Framför bussen', ratt: false },
-      { ikon: 'bussvanta', ord: 'Vänta på bussen', ratt: true }
+      { ikon: 'bussvanta', ord: 'Vänta tills bussen kört', ratt: true }
     ],
     forklaring: 'Vänta tills bussen har kört. Framför bussen ser du inte bilarna som kommer på andra sidan.',
     tips: 'Bussen skymmer sikten. Vänta tills den kört.'
