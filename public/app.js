@@ -128,7 +128,7 @@
   function kotte(c, x, y, s, mood) {
     var im = KOTTEN_BILD[mood === 'orolig' ? 'forsok-utan' : mood === 'tanker' ? 'vantar-utan' : 'hej-utan'];
     if (!im.complete || !im.naturalWidth) return;
-    var h = 112 * s;   // as tall as the old figure, feet on the same line
+    var h = Math.max(112 * s, 72);   // at least 72 px (Skolappar's guide for the youngest), feet on the same line
     c.drawImage(im, x - h / 2, y + 33 * s - h, h, h);
   }
 
@@ -483,12 +483,13 @@
     } else if (sc === 'musik') {
       bil(ctx, W * 0.80, hy - H * 0.10, sk * 0.9, '#4A7FA8', true);
       kotte(ctx, W * 0.28, H * 0.95, sk * 0.8, 'tanker');
-      var hx = W * 0.28, hyy = H * 0.95 - sk * 0.8 * 48;
+      var ks = Math.max(sk * 0.8, 72 / 112);   // the scale kotte() drew her at
+      var hx = W * 0.28, hyy = H * 0.95 - ks * 48;
       ctx.strokeStyle = '#2E2A26'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.arc(hx, hyy, 26 * sk, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+      ctx.beginPath(); ctx.arc(hx, hyy, 32 * ks, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
       ctx.fillStyle = '#2E2A26';
-      ctx.beginPath(); ctx.arc(hx - 26 * sk, hyy, 7 * sk, 0, 7); ctx.fill();
-      ctx.beginPath(); ctx.arc(hx + 26 * sk, hyy, 7 * sk, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx - 32 * ks, hyy, 8 * ks, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(hx + 32 * ks, hyy, 8 * ks, 0, 7); ctx.fill();
     }
   }
 
